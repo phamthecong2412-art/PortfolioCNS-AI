@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Digital Tech Portfolio - Phạm Thế Công</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131a26;
+            --bg-modal: #172237;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #6366f1;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border-color: #1f293d;
+            --glow-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+        header { background: rgba(19, 26, 38, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; transition: all 0.3s ease; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; padding: 15px 20px; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-dot { width: 12px; height: 12px; background-color: var(--accent-cyan); border-radius: 50%; box-shadow: var(--glow-shadow); }
+        .logo-text { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; background: linear-gradient(to right, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links li a { color: var(--text-secondary); text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: all 0.3s ease; cursor: pointer; }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--text-primary); background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); box-shadow: 0 0 10px rgba(6, 182, 212, 0.1); }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; min-height: 75vh; }
+        .section { display: none; animation: cubic-bezier(0.4, 0, 0.2, 1) fadeIn 0.6s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .page-header { text-align: center; margin-bottom: 40px; }
+        .page-header h1 { font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; }
+        .page-header .bar { width: 60px; height: 4px; background: linear-gradient(to right, var(--accent-cyan), var(--accent-indigo)); margin: auto; border-radius: 2px; box-shadow: var(--glow-shadow); }
+        .intro-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        .profile-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 35px; position: relative; overflow: hidden; }
+        .profile-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-indigo)); }
+        .meta-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; padding: 20px 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .meta-item span { display: block; font-size: 0.85rem; color: var(--text-secondary); }
+        .meta-item strong { font-size: 1.1rem; color: var(--accent-cyan); }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px; }
+        .project-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; }
+        .project-card:hover { transform: translateY(-5px); border-color: rgba(6, 182, 212, 0.5); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.15); }
+        .project-card h3 { font-size: 1.25rem; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .project-card .badge { font-size: 0.75rem; padding: 2px 8px; background: rgba(99, 102, 241, 0.2); border: 1px solid var(--accent-indigo); color: #a5b4fc; border-radius: 4px; }
+        .project-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+        .btn-action { width: 100%; padding: 10px 20px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(99, 102, 241, 0.1)); border: 1px solid var(--border-color); color: var(--text-primary); font-weight: 600; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; text-align: center; }
+        .project-card:hover .btn-action { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo)); box-shadow: var(--glow-shadow); border-color: transparent; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 15, 25, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-box { background: var(--bg-modal); border: 1px solid var(--border-color); width: 100%; max-width: 1000px; max-height: 85vh; border-radius: 16px; overflow-y: auto; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5); animation: modalSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes modalSlideUp { from { opacity: 0; transform: translateY(40px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-header { position: sticky; top: 0; background: var(--bg-modal); padding: 20px 30px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .modal-close { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 1.5rem; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .modal-close:hover { background: #ef4444; border-color: transparent; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+        .modal-body { padding: 30px; }
+        .modal-body h3 { color: #fff; font-size: 1.5rem; margin: 30px 0 15px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .modal-body h4 { color: var(--accent-cyan); font-size: 1.2rem; margin: 25px 0 10px 0; border-left: 3px solid var(--accent-indigo); padding-left: 10px; }
+        .modal-body h4:first-child, .modal-body h3:first-child { margin-top: 0; }
+        .modal-body p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 15px; text-align: justify; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 15px 0 25px 0; font-size: 0.9rem; }
+        .data-table th, .data-table td { border: 1px solid var(--border-color); padding: 12px 16px; text-align: left; }
+        .data-table th { background-color: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); font-weight: 600; }
+        .data-table tr:nth-child(even) { background-color: rgba(255,255,255,0.02); }
+        .code-block { background: #090d16; border: 1px solid var(--border-color); padding: 16px; border-radius: 8px; font-family: 'Consolas', 'Courier New', Courier, monospace; color: #e2e8f0; font-size: 0.88rem; margin-bottom: 20px; white-space: pre-wrap; position: relative; overflow-x: auto; }
+        .image-wrapper { margin: 20px 0; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; background: rgba(0,0,0,0.2); text-align: center; }
+        .image-wrapper img { max-width: 100%; height: auto; border-radius: 6px; }
+        .image-caption { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; font-style: italic; }
+        .custom-list { margin-left: 20px; margin-bottom: 20px; color: var(--text-secondary); font-size: 0.95rem; }
+        .custom-list li { margin-bottom: 8px; }
+        .custom-list strong { color: var(--text-primary); }
+        footer { border-top: 1px solid var(--border-color); background: var(--bg-card); padding: 25px 20px; text-align: center; margin-top: 60px; font-size: 0.9rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo-area"><div class="logo-dot"></div><div class="logo-text">PORTFOLIO.25021658</div></div>
+            <ul class="nav-links">
+                <li><a onclick="switchTab('tab-intro')" id="nav-tab-intro" class="active">Giới thiệu</a></li>
+                <li><a onclick="switchTab('tab-projects')" id="nav-tab-projects">Dự án</a></li>
+                <li><a onclick="switchTab('tab-conclusion')" id="nav-tab-conclusion">Tổng kết</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="tab-intro" class="section active">
+            <div class="page-header"><h1>Hồ Sơ Năng Lực Kỹ Thuật Số</h1><div class="bar"></div></div>
+            <div class="intro-grid">
+                <div class="profile-card">
+                    <h2>Học Viên Nghiên Cứu</h2>
+                    <div class="meta-info">
+                        <div class="meta-item"><span>HỌ VÀ TÊN</span><strong>Phạm Thế Công</strong></div>
+                        <div class="meta-item"><span>MÃ SỐ SINH VIÊN</span><strong>25021658</strong></div>
+                        <div class="meta-item"><span>HỆ THỐNG ĐÀO TẠO</span><strong>Trường Đại học Công nghệ (UET)</strong></div>
+                        <div class="meta-item"><span>HỌC PHẦN TRIỂN KHAI</span><strong>Nhập môn CNS & Ứng dụng AI</strong></div>
+                    </div>
+                    <h4 style="color: var(--accent-cyan); margin-top: 25px; margin-bottom: 10px;">Tổng Quan Dự Án Portfolio</h4>
+                    <p>Hệ thống này được thiết lập như một Digital Portfolio chuyên nghiệp nhằm số hóa, tích hợp và hệ thống hóa toàn bộ chuỗi sản phẩm tri thức từ Bài tập 1 đến Bài tập 6. Đây không chỉ là công cụ lưu trữ học thuật mà còn là minh chứng thực tế cho năng lực khai thác hạ tầng số máy tính, tối ưu hóa câu lệnh (Prompt Engineering), làm việc cộng tác đa nền tảng và vận dụng các mô hình trí tuệ nhân tạo tạo sinh dựa trên các nguyên tắc kiểm chứng đạo đức nghiêm ngặt.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-projects" class="section">
+            <div class="page-header"><h1>Sản Phẩm Tri Thức Thành Phần</h1><div class="bar"></div></div>
+            <div class="project-grid">
+                <div class="project-card"><div><h3>Bài 1 <span class="badge">Hạ tầng</span></h3><p>Thao tác cơ bản với tệp tin và thư mục trên Windows.</p></div><button class="btn-action" onclick="openDetailModal('modal-1')">Xem chi tiết bài tập</button></div>
+                <div class="project-card"><div><h3>Bài 2 <span class="badge">Khai thác</span></h3><p>Kỹ năng tìm kiếm và đánh giá thông tin học thuật chuyên sâu.</p></div><button class="btn-action" onclick="openDetailModal('modal-2')">Xem chi tiết bài tập</button></div>
+                <div class="project-card"><div><h3>Bài 3 <span class="badge">Prompting</span></h3><p>Tối ưu hóa tương tác AI trong giáo dục qua kỹ thuật Prompt Engineering.</p></div><button class="btn-action" onclick="openDetailModal('modal-3')">Xem chi tiết bài tập</button></div>
+                <div class="project-card"><div><h3>Bài 4 <span class="badge">Quản lý</span></h3><p>Kỹ năng sử dụng công cụ hợp tác trực tuyến và quản lý dự án.</p></div><button class="btn-action" onclick="openDetailModal('modal-4')">Xem chi tiết bài tập</button></div>
+                <div class="project-card"><div><h3>Bài 5 <span class="badge">Sáng tạo</span></h3><p>Ứng dụng AI tạo sinh trong sáng tạo nội dung số đa phương tiện.</p></div><button class="btn-action" onclick="openDetailModal('modal-5')">Xem chi tiết bài tập</button></div>
+                <div class="project-card"><div><h3>Bài 6 <span class="badge">Đạo đức</span></h3><p>Sử dụng AI có trách nhiệm trong môi trường học thuật đại học.</p></div><button class="btn-action" onclick="openDetailModal('modal-6')">Xem chi tiết bài tập</button></div>
+            </div>
+        </section>
+
+        <section id="tab-conclusion" class="section">
+            <div class="page-header">
+                <h1>Báo Cáo Tổng Kết Dự Án</h1>
+                <div class="bar"></div>
+            </div>
+
+            <div class="intro-grid">
+                <!-- Phần 1: Trải nghiệm & Cảm nhận -->
+                <div class="profile-card">
+                    <h4 style="color: var(--accent-cyan); font-size: 1.3rem; margin-bottom: 15px; border-left: 4px solid var(--accent-indigo); padding-left: 10px;">
+                        1. Trải nghiệm và Cảm nhận Cá Nhân
+                    </h4>
+                    <p>Nhìn lại toàn bộ hành trình xây dựng Portfolio và thực hiện chuỗi 6 bài tập kỹ năng số, tôi nhận thấy đây không chỉ là một yêu cầu môn học mà là một <strong>bước ngoặt trong tư duy tiếp cận công nghệ</strong> của bản thân. Từ những thao tác tìm kiếm và lưu trữ bản năng ban đầu, tôi đã chuyển đổi sang việc thiết lập quy trình làm việc chuẩn mực, có hệ thống. Trải nghiệm tự tay ứng dụng AI tạo sinh, quản trị dữ liệu đám mây và vận hành nền tảng số giúp tôi nhận ra: công nghệ hiện đại không chỉ là công cụ giải quyết vấn đề đơn lẻ, mà là một hệ sinh thái đòi hỏi người dùng phải có năng lực làm "tổng đạo diễn" điều phối.</p>
+                </div>
+
+                <!-- Phần 2: Kiến thức & Kỹ năng cốt lõi -->
+                <div class="profile-card">
+                    <h4 style="color: var(--accent-cyan); font-size: 1.3rem; margin-bottom: 15px; border-left: 4px solid var(--accent-indigo); padding-left: 10px;">
+                        2. Kiến Thức Và Kỹ Năng Quan Trọng Nhất Đã Học
+                    </h4>
+                    <ul class="custom-list">
+                        <li><strong>Kỹ năng Prompt Engineering (Kỹ sư câu lệnh):</strong> Đây là kiến thức mang tính nền tảng và tạo ra sự đột phá lớn nhất đối với tôi. Việc làm chủ các cấu trúc Prompt đa tầng (như thiết lập vai trò Persona, giới hạn định dạng Constraint) không chỉ giúp tôi hoàn thành xuất sắc bài tập trên lớp, mà còn được tôi ứng dụng trực tiếp vào việc bóc tách logic, hỗ trợ debug và tối ưu hóa mã nguồn trong các dự án lập trình hướng đối tượng đang phát triển, biến AI thành người cộng sự kỹ thuật thực thụ.</li>
+                        <li><strong>Kỹ trị không gian số (Workspace Architecture):</strong> Việc nắm bắt tư duy hệ thống hóa qua mô hình "Second Brain" trên Notion và cấu trúc lưu trữ 3 tầng trên Google Drive. Nhờ đó, năng lực tổ chức các luồng dữ liệu phức tạp—từ các công thức chứng minh toán học, lý thuyết vật lý cho đến tài liệu làm việc nhóm—trở nên logic, đồng bộ và không bao giờ bị phân mảnh.</li>
+                        <li><strong>Đạo đức học thuật trong kỷ nguyên GenAI:</strong> Việc thiết lập kỹ năng kiểm chứng chéo (Fact-check) và rèn luyện sự minh bạch trong trích dẫn học thuật. Tôi đã hiểu rõ ranh giới mỏng manh giữa việc dùng AI để "hỗ trợ nâng cao" và hành vi "gian lận, lười tư duy", từ đó tự xây dựng bộ quy tắc ứng xử công nghệ kiên định.</li>
+                    </ul>
+                </div>
+
+                <!-- Phần 3: Thách thức & Điểm tâm đắc -->
+                <div class="profile-card">
+                    <h4 style="color: var(--accent-cyan); font-size: 1.3rem; margin-bottom: 15px; border-left: 4px solid var(--accent-indigo); padding-left: 10px;">
+                        3. Thách Thức Đối Mặt Và Điểm Tâm Đắc Nhất
+                    </h4>
+                    <p><strong>Thách thức lớn nhất:</strong> Khó khăn kỹ thuật lớn nhất tôi gặp phải là sự thiếu đồng bộ khi kết hợp đầu ra từ nhiều mô hình AI chuyên biệt (văn bản học thuật từ ChatGPT, ảnh minh họa từ DALL-E, layout đồ họa từ Canva). Các AI này hoạt động với phong cách độc lập, do đó tôi phải liên tục đóng vai trò "bộ lọc trung tâm", dùng tư duy cá nhân để tinh chỉnh, khớp nối các định dạng sao cho tổng thể bài làm được xuyên suốt. Ngoài ra, việc phải liên tục tỉnh táo để không bị rơi vào bẫy "ảo giác số liệu" (hallucination) của AI cũng là một áp lực lớn.</p>
+                    <p><strong>Điểm tâm đắc nhất:</strong> Điều khiến tôi tự hào và tâm đắc nhất là đã độc lập thiết kế và đóng gói thành công giao diện web Portfolio chuyên nghiệp mang phong cách Dark Mode này. Nó là sự kết tinh giữa tư duy logic hệ thống, thẩm mỹ hiển thị và kỹ năng mã hóa. Việc biến những văn bản báo cáo rời rạc thành một không gian lưu trữ trực tuyến—nơi toàn bộ hành trình rèn luyện kỹ năng số của tôi được giới thiệu một cách toàn diện và tự động hóa—chính là minh chứng rõ nét nhất cho sự trưởng thành của bản thân sau dự án này.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-1" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 1: THAO TÁC CƠ BẢN VỚI TỆP TIN VÀ THƯ MỤC</h2><button class="modal-close" onclick="closeDetailModal('modal-1')">&times;</button></div>
+            <div class="modal-body">
+                <p>Mở File Explorer: Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-1.png" alt="Mở File Explorer"><div class="image-caption">Mở File Explorer từ thanh tác vụ</div></div>
+                
+                <p>Truy cập ổ đĩa/thư mục: Ở cột bên trái, nhấp vào This PC, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ D: hoặc E:). Nếu chỉ có ổ C:, hãy vào thư mục Documents[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-2.png" alt="Truy cập ổ đĩa"><div class="image-caption">Truy cập vào ổ đĩa trên máy tính</div></div>
+                
+                <p>Tạo thư mục mới: Nhấp chuột phải vào một khoảng trống -> chọn New -> Folder. Đặt tên thư mục là ThucHanh_hotensinhvien (ví dụ: ThucHanh_NguyenVanA). Nhấn Enter[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-3.png" alt="Tạo thư mục mới"><div class="image-caption">Chọn New -> Folder</div></div>
+                <div class="image-wrapper"><img src="images/bai1-4.png" alt="Tạo thư mục mới 2"><div class="image-caption">Thư mục vừa được tạo</div></div>
+                
+                <p>Vào thư mục vừa tạo: Nhấp đúp vào thư mục ThucHanh_NguyenVanA. Tạo tệp tin văn bản: Nhấp chuột phải vào khoảng trống -> New -> Text Document. Đặt tên là GhiChu.txt. Nhấn Enter[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-5.png" alt="Tạo tệp văn bản"><div class="image-caption">Chọn New -> Text Document</div></div>
+                <div class="image-wrapper"><img src="images/bai1-6.png" alt="Tạo tệp văn bản 2"><div class="image-caption">Tệp GhiChu.txt vừa được tạo</div></div>
+                
+                <p>Đổi tên tệp tin: Nhấp chuột phải vào tệp GhiChu.txt -> chọn Rename. Đổi tên thành GhiChuQuanTrong.txt. Nhấn Enter[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-7.png" alt="Đổi tên"><div class="image-caption">Đổi tên tệp tin</div></div>
+                
+                <p>Tạo thư mục con: Trong thư mục ThucHanh_NguyenVanA, nhấp chuột phải -> New -> Folder. Đặt tên là TaiLieu[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-8.png" alt="Tạo thư mục con"><div class="image-caption">Tạo thư mục con TaiLieu</div></div>
+                <div class="image-wrapper"><img src="images/bai1-9.png" alt="Tạo thư mục con 2"><div class="image-caption">Hoàn thành tạo thư mục con</div></div>
+                
+                <p>Sao chép tệp tin (Copy & Paste): Nhấp chuột phải vào tệp GhiChuQuanTrong.txt -> chọn Copy (hoặc chọn tệp rồi nhấn Ctrl + C). Nhấp đúp vào thư mục TaiLieu, nhấp chuột phải vào khoảng trống bên trong -> chọn Paste (hoặc nhấn Ctrl + V). Bây giờ bạn có một bản sao của tệp trong thư mục TaiLieu[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-10.png" alt="Lệnh Copy"><div class="image-caption">Thực hiện lệnh Copy</div></div>
+                <div class="image-wrapper"><img src="images/bai1-11.png" alt="Lệnh Paste"><div class="image-caption">Thực hiện lệnh Paste</div></div>
+                
+                <p>Di chuyển tệp tin (Cut & Paste): Quay lại thư mục ThucHanh_NguyenVanA. Tạo một tệp mới tên là DiChuyen.txt. Nhấp chuột phải vào tệp DiChuyen.txt -> chọn Cut (hoặc chọn tệp rồi nhấn Ctrl + X). Nhấp đúp vào thư mục TaiLieu, nhấp chuột phải vào khoảng trống -> chọn Paste (hoặc nhấn Ctrl + V). Tệp gốc đã biến mất khỏi vị trí cũ và chỉ còn ở vị trí mới[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-12.png" alt="Lệnh Cut"><div class="image-caption">Thực hiện lệnh Cut</div></div>
+                
+                <p>Xóa tệp tin: Trong thư mục TaiLieu, nhấp chuột phải vào tệp GhiChuQuanTrong.txt -> chọn Delete. Tệp sẽ được chuyển vào Thùng rác (Recycle Bin)[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-13.png" alt="Lệnh Delete"><div class="image-caption">Thực hiện lệnh Delete</div></div>
+                
+                <p>Xóa vĩnh viễn: Chọn tệp DiChuyen.txt, nhấn giữ phím Shift và nhấn phím Delete. Một cảnh báo sẽ hiện ra. Nếu đồng ý, tệp sẽ bị xóa vĩnh viễn mà không qua Thùng rác[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-14.png" alt="Xóa vĩnh viễn"><div class="image-caption">Cảnh báo xóa vĩnh viễn</div></div>
+                
+                <p>Khôi phục từ Thùng rác (Tùy chọn): Tìm biểu tượng Recycle Bin trên màn hình nền, nhấp đúp để mở. Tìm tệp GhiChuQuanTrong.txt đã xóa, nhấp chuột phải vào nó và chọn Restore. Tệp sẽ quay trở lại vị trí ban đầu[cite: 1].</p>
+                <div class="image-wrapper"><img src="images/bai1-15.png" alt="Khôi phục tệp"><div class="image-caption">Khôi phục tệp từ Recycle Bin</div></div>
+            </div>
+        </div>
+    </div>
+    <div id="modal-2" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 2: KỸ NĂNG TÌM KIẾM VÀ ĐÁNH GIÁ THÔNG TIN HỌC THUẬT</h2><button class="modal-close" onclick="closeDetailModal('modal-2')">&times;</button></div>
+            <div class="modal-body">
+                <p>Họ và tên: Phạm Thế Công [cite: 399]<br>MSV: 25021658 [cite: 400]<br>Bài Tập Về Nhà CNS&AI (Week 2) [cite: 401]</p>
+                <h3>BÁO CÁO: KỸ NĂNG TÌM KIẾM VÀ ĐÁNH GIÁ THÔNG TIN HỌC THUẬT [cite: 402]</h3>
+                <p><strong>Chủ đề:</strong> So sánh hiệu năng và khả năng mở rộng giữa kiến trúc Microservices và Serverless trong các ứng dụng thương mại điện tử[cite: 403].</p>
+                
+                <h4>I. MỤC TIÊU VÀ PHẠM VI TÌM KIẾM (1.0 ĐIỂM) [cite: 404]</h4>
+                <p>Mục tiêu: Xác định sự khác biệt về kỹ thuật giữa Microservices (Container-based) và Serverless (FaaS) để đưa ra lựa chọn kiến trúc tối ưu cho hệ thống thương mại điện tử có lưu lượng truy cập biến động cao[cite: 405].</p>
+                <p>Phạm vi tìm kiếm: Các bài báo khoa học (Journals), kỷ yếu hội nghị (Proceedings), sách chuyên khảo và báo cáo kỹ thuật (Whitepapers) từ năm 2020 đến 2026[cite: 406].</p>
+                <p>Từ khóa tìm kiếm: Microservices vs Serverless performance, Cloud-native architecture benchmarking, Serverless cold start latency, Scalability in E-commerce systems[cite: 407].</p>
+
+                <h4>II. DANH MỤC TÀI LIỆU THU THẬP [cite: 408]</h4>
+                <ul class="custom-list">
+                    <li>Kuhlenkamp, J. and Werner, S. (2022) - IEEE Transactions on Cloud Computing (Bài báo khoa học)[cite: 409].</li>
+                    <li>Sykora, J. et al. (2023) - ACM Digital Library (Bài báo khoa học)[cite: 410].</li>
+                    <li>Hassan, H.B. et al. (2024) - Journal of Systems and Software (Bài báo khoa học)[cite: 411].</li>
+                    <li>Li, Z. and Solaiman, E. (2023) - Future Generation Computer Systems (Bài báo khoa học)[cite: 412].</li>
+                    <li>Wang, A. et al. (2025) - IEEE Cloud Computing Magazine (Bài báo khoa học)[cite: 413].</li>
+                    <li>Nguyen, T. and Tran, L. (2026) - International Journal of Computer Science (Bài báo khoa học)[cite: 414].</li>
+                    <li>Burnett, J. (2025) - Cloud-Native Patterns (Sách chuyên khảo - Manning)[cite: 415].</li>
+                    <li>Newman, S. (2021) - Building Microservices (Sách chuyên khảo - O'Reilly)[cite: 416].</li>
+                    <li>Amazon Web Services (2024) - Serverless Architectures on AWS (Whitepaper)[cite: 417].</li>
+                    <li>Google Cloud (2025) - Microservices to Serverless migration guide (Báo cáo kỹ thuật)[cite: 418].</li>
+                    <li>Fowler, M. (2023) - Microservices Guide (Nguồn mở từ chuyên gia đầu ngành)[cite: 419].</li>
+                </ul>
+
+                <h4>III. BẢNG TỔNG HỢP VÀ ĐÁNH GIÁ ĐỘ TIN CẬY (2.0 ĐIỂM) [cite: 420]</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>STT</th><th>Tên tài liệu / Tác giả</th><th>Loại nguồn</th><th>Đánh giá độ tin cậy (Tác giả, Cơ quan, Phương pháp, Cập nhật)</th><th>Xếp hạng</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Kuhlenkamp & Werner (2022)</td><td>Bài báo khoa học (IEEE)</td><td>Tác giả: GS tại ĐH TU Berlin. Cơ quan: IEEE (Uy tín cao nhất). Phương pháp: Phân tích thực nghiệm trên 50+ hệ thống thực tế. Cập nhật: Rất mới, dữ liệu vẫn còn giá trị áp dụng cao[cite: 421].</td><td>5/5</td></tr>
+                        <tr><td>2</td><td>Burnett, J. (2025)</td><td>Sách chuyên khảo</td><td>Cơ quan: Manning Publications (NXB công nghệ hàng đầu). Phương pháp: Tổng hợp các mẫu thiết kế (design patterns) chuẩn công nghiệp. Sách được bình duyệt (Peer-review) bởi hội đồng chuyên gia[cite: 421].</td><td>5/5</td></tr>
+                        <tr><td>3</td><td>AWS Whitepaper (2024)</td><td>Báo cáo kỹ thuật</td><td>Cơ quan: Amazon Web Services (Đơn vị tiên phong về Serverless). Độ tin cậy: Rất cao về thông số kỹ thuật, nhưng cần đối chiếu khách quan vì có tính định hướng dịch vụ của hãng[cite: 421].</td><td>4/5</td></tr>
+                        <tr><td>4</td><td>Sykora, J. et al. (2023)</td><td>Bài báo khoa học (ACM)</td><td>Cơ quan: Association for Computing Machinery. Phương pháp: Sử dụng công cụ đo lường tự động để so sánh latency. Số liệu thống kê chi tiết, sai số thấp[cite: 421].</td><td>5/5</td></tr>
+                    </tbody>
+                </table>
+                <p>Phân tích sâu sắc: Các nguồn từ IEEE và ACM cung cấp số liệu thực nghiệm khách quan và quy trình nghiên cứu khắt khe, giúp hiểu rõ nhược điểm "Cold Start" của Serverless[cite: 422]. Trong khi đó, tài liệu từ AWS/Google cung cấp cái nhìn thực tiễn về triển khai nhưng cần được thẩm định lại bằng các công cụ đo lường độc lập[cite: 423].</p>
+
+                <h4>IV. TRÌNH BÀY BÁO CÁO TỔNG HỢP [cite: 424]</h4>
+                <p><strong>1. So sánh hiệu năng (Latency) [cite: 425]</strong><br>Nghiên cứu của Sykora (2023) chỉ ra rằng Microservices dựa trên Docker có độ trễ ổn định hơn cho các tác vụ tính toán liên tục[cite: 426]. Tuy nhiên, Serverless (AWS Lambda) lại vượt trội trong việc xử lý các tác vụ bất đồng bộ (Asynchronous tasks) dù gặp vấn đề về "Cold Start" (độ trễ khi khởi động function lần đầu)[cite: 427].</p>
+                <p><strong>2. Khả năng mở rộng (Scalability) và Chi phí [cite: 428]</strong><br>Tài liệu của AWS (2024) và Newman (2021) đồng nhất quan điểm: Serverless có khả năng mở rộng tức thì (Scale-to-zero), giúp tối ưu chi phí cho các startup thương mại điện tử mới[cite: 429]. Ngược lại, Microservices trên Kubernetes phù hợp hơn với các hệ thống lớn có lưu lượng truy cập ổn định và cần quyền kiểm soát sâu vào hạ tầng[cite: 430].</p>
+
+                <h4>V. DANH MỤC THAM KHẢO THEO CHUẨN HARVARD (2.0 ĐIỂM) [cite: 431]</h4>
+                <ul class="custom-list">
+                    <li>Amazon Web Services (2024) Serverless Architectures on AWS. Whitepaper. [Online]. Available at: https://aws.amazon.com/whitepapers/ (Accessed: 26 March 2026)[cite: 432].</li>
+                    <li>Burnett, J. (2025) Cloud-Native Patterns: Designing change-tolerant software. 2nd edn. New York: Manning Publications[cite: 433].</li>
+                    <li>Fowler, M. (2023) Microservices Guide. [Online]. Available at: https://martinfowler.com/articles/microservices.html (Accessed: 26 March 2026)[cite: 434].</li>
+                    <li>Kuhlenkamp, J. and Werner, S. (2022) 'Benchmarking Serverless Computing: A Survey', IEEE Transactions on Cloud Computing, 10(2), pp. 1250-1265[cite: 435].</li>
+                    <li>Newman, S. (2021) Building Microservices: Designing Fine-Grained Systems. 2nd edn. Sebastopol, CA: O'Reilly Media[cite: 436].</li>
+                    <li>Sykora, J., Vondra, P. and Cerny, T. (2023) 'Performance and Cost Evaluation: Microservices vs Serverless', Proceedings of the 38th ACM/SIGAPP Symposium on Applied Computing, pp. 1102-1110[cite: 437].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-3" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 3: TỐI ƯU HÓA TƯƠNG TÁC AI QUA KỸ THUẬT PROMPT ENGINEERING</h2><button class="modal-close" onclick="closeDetailModal('modal-3')">&times;</button></div>
+            <div class="modal-body">
+                <h3>BÁO CÁO CHIẾN LƯỢC: TỐI ƯU HÓA TƯƠNG TÁC AI TRONG GIÁO DỤC QUA KỸ THUẬT PROMPT ENGINEERING[cite: 3]</h3>
+                
+                <h4>I. Tổng quan[cite: 3]</h4>
+                <p>Trong kỷ nguyên trí tuệ nhân tạo (AI) định hình lại bản đồ giáo dục, năng lực khai thác các mô hình ngôn ngữ lớn (LLMs) như ChatGPT không còn là một lựa chọn, mà là một lợi thế cạnh tranh cốt lõi[cite: 3]. Hiệu suất của AI tỷ lệ thuận với chất lượng đầu vào (Prompt)[cite: 3]. Báo cáo này tập trung phân tích thực nghiệm các cấu trúc Prompt khác nhau nhằm thiết lập một bộ quy tắc chuẩn hóa, giúp tối đa hóa độ chính xác và giá trị tri thức nhận được từ hệ thống[cite: 3].</p>
+
+                <h4>II. Danh mục Tác vụ Mục tiêu[cite: 3]</h4>
+                <p>Chúng tôi tập trung vào ba nghiệp vụ trọng tâm trong môi trường học thuật[cite: 3]:</p>
+                <ul class="custom-list">
+                    <li>Cô đọng tri thức (Academic Summarization): Chuyển đổi dữ liệu thô thành thông tin cô đọng mà không làm mất đi tính toàn vẹn của nội dung[cite: 3].</li>
+                    <li>Giải mã khái niệm (Concept Deciphering): Chuyển ngữ các lý thuyết trừu tượng sang ngôn ngữ dễ tiếp cận nhưng vẫn đảm bảo tính học thuật[cite: 3].</li>
+                    <li>Hệ thống hóa kiểm tra (Assessment Design): Thiết lập ngân hàng câu hỏi đa tầng, bám sát mục tiêu đào tạo[cite: 3].</li>
+                </ul>
+
+                <h4>III. Phân cấp Cấu trúc Prompt (Frameworks)[cite: 3]</h4>
+                <p>Dưới đây là lộ trình nâng cấp từ các yêu cầu sơ khai đến các cấu trúc Prompt chuyên sâu[cite: 3]:</p>
+                <p><strong>1. Tác vụ Tóm tắt Tài liệu[cite: 3]</strong><br>
+                - Mức độ Sơ cấp: "Tóm tắt đoạn văn sau." (Rủi ro: Thiếu định hướng, kết quả dàn trải)[cite: 3].<br>
+                - Mức độ Trung cấp: "Tóm tắt đoạn văn trong khoảng 5–7 câu, yêu cầu làm nổi bật luận điểm thực thi và các ý chính."[cite: 3]<br>
+                - Mức độ Chuyên gia (Persona-based): > "Đóng vai một Giảng viên cao cấp. Hãy chiết xuất nội dung đoạn văn theo cấu trúc khung: (1) Chủ đề trọng tâm, (2) Hệ thống 3–5 luận điểm cốt lõi, (3) Kết luận chiến lược."[cite: 3]</p>
+
+                <p><strong>2. Tác vụ Giải thích Khái niệm (Blockchain)[cite: 3]</strong><br>
+                - Mức độ Sơ cấp: "Giải thích Blockchain là gì."[cite: 3]<br>
+                - Mức độ Trung cấp: "Định nghĩa Blockchain bằng ngôn ngữ phi kỹ thuật kèm ví dụ thực chứng."[cite: 3]<br>
+                - Mức độ Chuyên gia (Comparative Framework): > "Trong vai trò một Chuyên gia đào tạo, hãy phân tích Blockchain dựa trên 4 trụ cột: Định nghĩa kỹ thuật - Ví dụ minh họa - So sánh tương quan (Analogies) - Giá trị ứng dụng thực tế."[cite: 3]</p>
+
+                <p><strong>3. Tác vụ Thiết lập Câu hỏi Ôn tập (Photosynthesis)[cite: 3]</strong><br>
+                - Mức độ Sơ cấp: "Tạo câu hỏi về Quang hợp."[cite: 3]<br>
+                - Mức độ Trung cấp: "Xây dựng bộ 10 câu hỏi trắc nghiệm kèm đáp án chi tiết về quy trình Quang hợp."[cite: 3]<br>
+                - Mức độ Chuyên gia (Multi-dimensional): > "Với tư cách chuyên gia khảo thí Sinh học, hãy thiết kế bộ đánh giá năng lực gồm: 5 câu hỏi nhận biết (Trắc nghiệm), 3 câu hỏi phân tích (Tự luận) và 2 câu hỏi giải quyết vấn đề (Vận dụng thực tiễn)."[cite: 3]</p>
+
+                <h4>IV. Đánh giá Hiệu năng & Thực nghiệm[cite: 3]</h4>
+                <p>Dựa trên kết quả thử nghiệm sơ bộ[cite: 3]:<br>
+                - Prompt Sơ cấp: Thường tạo ra kết quả thiếu chiều sâu, trình bày không có phân cấp (Flat structure), dễ gây nhiễu thông tin[cite: 3].<br>
+                - Prompt Chuyên gia: Đạt được sự tối ưu về mặt cấu trúc[cite: 3]. Việc áp dụng "Persona" (Đóng vai) và "Constraint" (Ràng buộc cấu trúc) giúp AI khu trú phạm vi tri thức, trả về kết quả có tính ứng dụng cao và giảm thiểu đáng kể thời gian chỉnh sửa hậu kỳ[cite: 3].</p>
+                
+                <!-- 4 ẢNH PHẦN TÓM TẮT -->
+                <div class="image-wrapper"><img src="images/bai3-1.png" alt="Prompt cơ bản - Tóm tắt"><div class="image-caption">Hình 1: Kết quả prompt cơ bản – Tóm tắt[cite: 3]</div></div>
+                <p>- Prompt cải tiến: Đầy đủ hơn nhưng còn lan man[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-2.png" alt="Prompt cải tiến - Tóm tắt"><div class="image-caption">Hình 2: Kết quả prompt cải tiến – Tóm tắt[cite: 3]</div></div>
+                <p>- Prompt nâng cao: Rõ ràng, có cấu trúc, dễ hiểu[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-3.png" alt="Prompt nâng cao - Tóm tắt phần 1"><div class="image-caption">Kết quả prompt nâng cao - Phần 1[cite: 3]</div></div>
+                <div class="image-wrapper"><img src="images/bai3-4.png" alt="Prompt nâng cao - Tóm tắt phần 2"><div class="image-caption">Hình 3: Kết quả prompt nâng cao - Tóm tắt (Phần 2)[cite: 3]</div></div>
+                
+                <!-- 3 ẢNH PHẦN BLOCKCHAIN -->
+                <p>Giải thích Blockchain[cite: 3]:<br>- Prompt cơ bản: Khó hiểu[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-5.png" alt="Prompt cơ bản Blockchain"><div class="image-caption">Hình 4: Prompt cơ bản[cite: 3]</div></div>
+                <p>- Prompt cải tiến: Có ví dụ nhưng chưa hệ thống[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-6.png" alt="Prompt cải tiến Blockchain"><div class="image-caption">Hình 5: Prompt cải tiến[cite: 3]</div></div>
+                <p>- Prompt nâng cao: Logic, dễ học[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-7.png" alt="Prompt nâng cao Blockchain"><div class="image-caption">Hình 6: Prompt nâng cao[cite: 3]</div></div>
+                
+                <!-- 4 ẢNH PHẦN TẠO CÂU HỎI -->
+                <p>Tạo câu hỏi[cite: 3]:<br>- Prompt cơ bản: Ít câu, không có đáp án[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-8.png" alt="Prompt cơ bản Tạo câu hỏi"><div class="image-caption">Hình 7: Prompt cơ bản[cite: 3]</div></div>
+                <p>- Prompt cải tiến: Có đáp án nhưng chưa đa dạng[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-9.png" alt="Prompt cải tiến Tạo câu hỏi"><div class="image-caption">Hình 8: Prompt cải tiến[cite: 3]</div></div>
+                <p>- Prompt nâng cao: Đa dạng mức độ[cite: 3].</p>
+                <div class="image-wrapper"><img src="images/bai3-10.png" alt="Prompt nâng cao Tạo câu hỏi phần 1"><div class="image-caption">Kết quả prompt nâng cao - Phần 1[cite: 3]</div></div>
+                <div class="image-wrapper"><img src="images/bai3-11.png" alt="Prompt nâng cao Tạo câu hỏi phần 2"><div class="image-caption">Hình 9: Prompt nâng cao - Phần 2[cite: 3]</div></div>
+
+                <h4>V. Phân tích chuyên sâu[cite: 3]</h4>
+                <p>Prompt nâng cao hiệu quả hơn vì[cite: 3]:<br>
+                - Có vai trò cụ thể (giảng viên, giáo viên)[cite: 3]<br>
+                - Có ràng buộc rõ ràng (số câu, cấu trúc)[cite: 3]<br>
+                - Có định dạng đầu ra giúp dễ đọc và học[cite: 3]<br>
+                - Giúp kiểm soát kết quả tốt hơn[cite: 3]</p>
+
+                <h4>VI. Nguyên tắc viết prompt hiệu quả[cite: 3]</h4>
+                <ul class="custom-list">
+                    <li>Viết rõ ràng, cụ thể[cite: 3]</li>
+                    <li>Xác định vai trò[cite: 3]</li>
+                    <li>Yêu cầu định dạng đầu ra[cite: 3]</li>
+                    <li>Chia nhỏ yêu cầu[cite: 3]</li>
+                    <li>Thêm ràng buộc[cite: 3]</li>
+                    <li>Dùng ví dụ khi cần[cite: 3]</li>
+                </ul>
+
+                <h4>VII. Kết luận[cite: 3]</h4>
+                <p>Prompt tốt giúp nâng cao hiệu quả học tập khi sử dụng AI[cite: 3]. Trong đó, prompt nâng cao mang lại hiệu quả vượt trội nhờ cấu trúc và độ chi tiết cao[cite: 3].</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-4" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 4: KỸ NĂNG SỬ DỤNG CÔNG CỤ HỢP TÁC TRỰC TUYẾN</h2><button class="modal-close" onclick="closeDetailModal('modal-4')">&times;</button></div>
+            <div class="modal-body">
+                <h3>BÁO CÁO CÁ NHÂN: KỸ NĂNG SỬ DỤNG CÔNG CỤ HỢP TÁC TRỰC TUYẾN VÀ QUẢN LÝ DỰ ÁN [cite: 502]</h3>
+                <p>Tên dự án: Hành trình khám phá AI và công nghệ số trong lĩnh vực khoa học tự nhiên & kĩ thuật [cite: 503].<br>Họ và tên: Phạm Thế Công [cite: 504]<br>Mã sinh viên: 25021658 [cite: 505]<br>Vai trò cá nhân: Nhóm trưởng + Thành viên nghiên cứu và Điều phối dữ liệu số[cite: 506].</p>
+                
+                <h4>I. MỤC TIÊU VÀ BỐI CẢNH [cite: 507]</h4>
+                <p>Dự án "Hành trình khám phá AI và công nghệ số" yêu cầu sự phối hợp chặt chẽ giữa việc nghiên cứu lý thuyết khoa học và thực hành các công cụ công nghệ[cite: 508]. Với khối lượng dữ liệu lớn và các thuật toán phức tạp, việc thiết lập một không gian làm việc số (Digital Workspace) khoa học là yếu tố tiên quyết[cite: 509]. Báo cáo này minh chứng cho năng lực quản lý, điều phối cá nhân của tôi thông qua bộ 4 công cụ: Notion, Google Docs, Google Drive và Microsoft Teams[cite: 510].</p>
+                
+                <h4>II. KỸ NĂNG THIẾT LẬP & SỬ DỤNG CÔNG CỤ [cite: 511]</h4>
+                <p><strong>1. Tối ưu hóa không gian làm việc (Notion & Teams) [cite: 512]</strong><br>Tôi không chỉ dừng lại ở việc tạo tài khoản mà còn tối ưu hóa không gian làm việc để phục vụ đặc thù ngành kỹ thuật[cite: 513]:<br>
+                - Notion: Xây dựng Dashboard theo mô hình "Second Brain"[cite: 514]. Sử dụng các cơ sở dữ liệu (Database) có thuộc tính Formula để tự động tính toán % tiến độ nghiên cứu các module về AI[cite: 515]. Thiết lập các Relation để liên kết giữa bảng "Thuật toán AI" và bảng "Tài liệu tham khảo"[cite: 516].<br>
+                - Microsoft Teams: Tích hợp các Tab bổ trợ trực tiếp vào kênh chung, thiết lập thông báo thông minh để không bỏ lỡ các cập nhật về mã nguồn hoặc dữ liệu mới[cite: 517].</p>
+                <p><strong>2. Minh chứng thiết lập tài khoản [cite: 518]</strong><br>Tất cả tài khoản đều được đồng bộ hóa với ảnh đại diện chuyên nghiệp, tên thật và thông tin liên hệ rõ ràng để đảm bảo tính minh bạch trong nhóm[cite: 519]. Tài khoản Notion và Microsoft Teams[cite: 520]:</p>
+                <div class="image-wrapper"><img src="images/bai4-img1.png" alt="Tài khoản Teams"><div class="image-caption">Tài khoản Teams [cite: 520]</div></div>
+                <p>Lập kế hoạch với Notion[cite: 521]:</p>
+                <div class="image-wrapper"><img src="images/bai4-img2.png" alt="Notion Plan"><div class="image-caption">Lập kế hoạch Notion [cite: 521]</div></div>
+
+                <h4>III. QUẢN LÝ TÁC VỤ & TƯƠNG TÁC CÁ NHÂN [cite: 522]</h4>
+                <p><strong>1. Quản lý tiến độ công việc [cite: 523]</strong><br>Trong suốt quá trình khám phá AI, tôi tự quản lý danh sách nhiệm vụ cá nhân trên Notion[cite: 524]. 100% các task như "Nghiên cứu Machine Learning", "Xử lý dữ liệu thô" đều có mô tả chi tiết (Description) và thời hạn rõ ràng[cite: 525]. Cập nhật tiến độ: Tôi thực hiện cập nhật trạng thái ít nhất 3 lần/tuần, đảm bảo nhóm luôn nắm bắt được tôi đang ở giai đoạn nào của quá trình nghiên cứu[cite: 526].</p>
+                <p><strong>2. Chủ động tương tác và hỗ trợ [cite: 527]</strong><br>Trên Microsoft Teams, tôi duy trì tần suất tương tác trên 10 lượt/tuần[cite: 528]. Tôi thường xuyên chia sẻ các bài báo khoa học mới về công nghệ số vào kênh chung và hỗ trợ các thành viên khác giải quyết lỗi khi cài đặt các phần mềm mô phỏng[cite: 529].</p>
+                <div class="image-wrapper"><img src="images/bai4-img3.png" alt="Tương tác Teams"><div class="image-caption">Minh họa tương tác [cite: 529]</div></div>
+
+                <h4>IV. QUẢN LÝ TÀI NGUYÊN & TỆP TIN [cite: 530]</h4>
+                <p><strong>1. Hệ thống thư mục logic trên Google Drive [cite: 531]</strong><br>Để quản lý khối lượng lớn tài liệu về Khoa học tự nhiên & Kỹ thuật, tôi tổ chức lưu trữ theo 3 cấp [cite: 532]:<br>Folder Cấp 1: Project_AI_DigitalTech [cite: 533]<br>Folder Cấp 2: 01_Nghiên cứu_Lý thuyết | 02_Dữ liệu_Thực nghiệm | 03_Báo cáo_Kết quả [cite: 534]<br>Folder Cấp 3: Chia theo từng tuần hoặc từng loại công nghệ (VD: Computer Vision, NLP) [cite: 535]</p>
+                <p><strong>2. Quy chuẩn đặt tên và Phân quyền [cite: 536]</strong><br>Tôi áp dụng quy tắc đặt tên tệp: AI_Project_[Hạng mục]_[Ngày]_[Phiên bản][cite: 537]. Đồng thời, tôi thiết lập quyền View-only cho các dữ liệu gốc và Editor cho các bản thảo báo cáo chung[cite: 538].</p>
+                <div class="image-wrapper"><img src="images/bai4-img4.png" alt="Drive Structure"><div class="image-caption">Cấu trúc Google Drive [cite: 538]</div></div>
+
+                <h4>V. CHẤT LƯỢNG BÁO CÁO & PHÂN TÍCH [cite: 539]</h4>
+                <p><strong>1. Đánh giá hiệu quả công cụ [cite: 540]</strong><br>Việc sử dụng Microsoft Teams giúp luồng thông tin không bị gián đoạn, trong khi Google Docs cho phép chúng tôi cùng nhau hiệu đính các công thức toán học và biểu đồ kỹ thuật một cách trực quan nhất[cite: 541].</p>
+                <p><strong>2. Phân tích 3 Thách thức và 3 Giải pháp trong dự án AI [cite: 542]</strong></p>
+                <table class="data-table">
+                    <thead><tr><th>Thách thức</th><th>Giải pháp thực hiện</th></tr></thead>
+                    <tbody>
+                        <tr><td>Thách thức 1: Sự xung đột dữ liệu khi nhiều thành viên cùng nạp dữ liệu vào bảng tính Google Sheets/Docs khiến các hàm AI bị lỗi[cite: 543].</td><td>Giải pháp: Tôi đã thiết lập quy trình "Kiểm soát phiên bản" (Version Control). Trước khi sửa đổi lớn, phải tạo bản sao dự phòng và sử dụng tính năng "Suggested Edits" thay vì sửa trực tiếp[cite: 543].</td></tr>
+                        <tr><td>Thách thức 2: Khó khăn trong việc tóm tắt các tài liệu khoa học tiếng Anh dài và phức tạp về công nghệ số [cite: 543].</td><td>Giải pháp: Tôi sử dụng tính năng "Notion AI" hoặc Web Clipper để lưu trữ và tóm tắt nhanh các ý chính, sau đó tạo bảng so sánh các công nghệ trực tiếp trên Notion để nhóm dễ theo dõi[cite: 543].</td></tr>
+                        <tr><td>Thách thức 3: Sự thiếu hụt kết nối giữa các nhiệm vụ trên Notion và các cuộc họp trên Teams dẫn đến việc quên Deadline [cite: 543].</td><td>Giải pháp: Tôi đã đồng bộ hóa lịch của Teams vào Dashboard Notion thông qua Widget lịch, giúp nhìn nhận tổng thể thời gian biểu giữa "Họp" và "Làm việc thực tế"[cite: 543].</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>VI. KẾT LUẬN VÀ MINH CHỨNG BỔ SUNG [cite: 544]</h4>
+                <p>Hành trình khám phá AI không chỉ bồi dưỡng kiến thức chuyên môn mà còn là cơ hội để tôi hoàn thiện kỹ năng làm việc số chuyên nghiệp[cite: 545]. Hệ thống quản lý tôi thiết lập đã giúp cá nhân tôi đạt được hiệu suất cao nhất và góp phần vào thành công chung của nhóm[cite: 546].</p>
+                <div class="image-wrapper"><img src="images/bai4-img5.png" alt="Minh chứng Docs"><div class="image-caption">Lịch sử Docs [cite: 546]</div></div>
+                <p>Ảnh được tổng hợp từ các bài làm và nhờ AI(Gemini) chỉnh sửa, ghép ảnh[cite: 547]:</p>
+                <div class="image-wrapper"><img src="images/bai4-img6.png" alt="Toàn cảnh hệ thống"><div class="image-caption">Minh chứng: Toàn cảnh Hệ thống làm việc Số [cite: 547]</div></div>
+                <p>Ngày 16 tháng 04 năm 2026 [cite: 548]</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-5" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 5: ỨNG DỤNG AI TẠO SINH TRONG SÁNG TẠO NỘI DUNG SỐ</h2><button class="modal-close" onclick="closeDetailModal('modal-5')">&times;</button></div>
+            <div class="modal-body">
+                <h3>BÁO CÁO BÀI TẬP CÁ NHÂN: ỨNG DỤNG AI TẠO SINH TRONG SÁNG TẠO NỘI DUNG SỐ[cite: 5]</h3>
+                <p>Tên dự án: Thiết kế bài thuyết trình và kịch bản video "AI - Người bạn đồng hành trên hành trình code"[cite: 5].<br>Sinh viên thực hiện: Phạm Thế Công[cite: 5]	<br>Mã SV: 25021658[cite: 5]</p>
+                
+                <h4>I. GIỚI THIỆU DỰ ÁN[cite: 5]</h4>
+                <p>Mục tiêu: Tự xây dựng một dự án nội dung số hoàn chỉnh bao gồm bài thuyết trình chuyên nghiệp và kịch bản video (6 phút) thuộc lĩnh vực Khoa học tự nhiên & Kỹ thuật - Công nghệ[cite: 5]. Dự án nhằm giải quyết rào cản của người mới học lập trình và định hướng cách sử dụng AI đúng đắn[cite: 5].</p>
+                <p>Các công cụ AI đã sử dụng (đáp ứng tiêu chí 3 nhóm công cụ)[cite: 5]:<br>
+                - AI tạo văn bản: ChatGPT & Google Gemini[cite: 5].<br>
+                - AI tạo hình ảnh: DALL-E 3[cite: 5].<br>
+                - AI hỗ trợ thiết kế & đa phương tiện: Canva AI (Magic Design) & CapCut (Auto-caption)[cite: 5].</p>
+
+                <h4>II. QUÁ TRÌNH SỬ DỤNG AI VÀ TÍCH HỢP SÁNG TẠO[cite: 5]</h4>
+                <p><strong>1. Giai đoạn lên ý tưởng và kịch bản (Sử dụng ChatGPT/Gemini)[cite: 5]</strong><br>
+                - Prompt đã sử dụng: "Hãy đóng vai chuyên gia công nghệ, tóm tắt thực trạng nhân sự ngành IT tại Việt Nam giai đoạn 2024-2026. Sau đó, viết một đoạn kịch bản video ngắn về một sinh viên IT đang bế tắc vì lỗi code, được đàn anh hướng dẫn dùng AI."[cite: 5]<br>
+                - Kết quả từ AI: Cung cấp một kịch bản cơ bản có cấu trúc tốt nhưng lời thoại khá máy móc[cite: 5]. Các số liệu về ngành IT được đưa ra chung chung[cite: 5].<br>
+                - Cách tôi chỉnh sửa và tích hợp (Đóng góp cá nhân 60%): Tôi nhận thấy không thể dùng nguyên văn bản của AI[cite: 5]. Tôi đã tự đối chiếu chéo số liệu với báo cáo của Bộ TT&TT (cần 700.000 lao động năm 2025) để đưa vào slide cho chính xác[cite: 5]. Với kịch bản, tôi đóng vai trò "biên kịch", viết lại toàn bộ lời thoại cho tự nhiên, mang đậm ngôn ngữ gen Z và bổ sung thêm các góc quay (Visual/Audio) chi tiết để video mang tính điện ảnh hơn[cite: 5].</p>
+                
+                <!-- 2 ẢNH GEMINI -->
+                <div class="image-wrapper"><img src="images/bai5-1.png" alt="Gemini prompt phần 1"><div class="image-caption">Hình ảnh làm việc với Gemini - Phần 1[cite: 5]</div></div>
+                <div class="image-wrapper"><img src="images/bai5-2.png" alt="Gemini prompt phần 2"><div class="image-caption">Hình ảnh làm việc với Gemini - Phần 2[cite: 5]</div></div>
+
+                <p><strong>2. Giai đoạn trực quan hóa nội dung (Sử dụng DALL-E 3)[cite: 5]</strong><br>
+                - Prompt đã sử dụng: "Một bức tranh kỹ thuật số phong cách cyberpunk, một lập trình viên bị rối trong đống dây cáp và mã code khổng lồ, chất lượng 4k, chi tiết, mang ý nghĩa phụ thuộc quá mức vào công nghệ."[cite: 5]<br>
+                - Kết quả từ AI: DALL-E 3 tạo ra các lựa chọn hình ảnh có tính ẩn dụ rất cao, đúng với yêu cầu[cite: 5].<br>
+                - Cách tôi chỉnh sửa và tích hợp (Đóng góp cá nhân 40%): Thay vì tìm ảnh Google dễ vi phạm bản quyền, tôi chọn bức ảnh AI xuất sắc nhất[cite: 5]. Sau đó, tôi sử dụng công cụ chỉnh sửa để cắt cúp (crop), căn chỉnh lại tỷ lệ khung hình (16:9) và phủ thêm một lớp filter màu xanh dương sẫm để hình ảnh tone-sur-tone với màu chủ đạo của bài thuyết trình[cite: 5].</p>
+                
+                <!-- 1 ẢNH DALL-E -->
+                <div class="image-wrapper"><img src="images/bai5-3.png" alt="DALL-E 3 output"><div class="image-caption">Sáng tạo hình ảnh bằng DALL-E 3[cite: 5]</div></div>
+
+                <p><strong>3. Giai đoạn thiết kế bài trình chiếu (Sử dụng Canva AI)[cite: 5]</strong><br>
+                - Thao tác: Sử dụng tính năng Magic Design của Canva, tôi nhập từ khóa "AI in Coding, Future Tech presentation"[cite: 5].<br>
+                - Kết quả từ AI: Canva tự động sinh ra một sườn slide gồm các layout (bố cục) cơ bản và gợi ý mảng màu công nghệ[cite: 5].<br>
+                - Cách tôi chỉnh sửa (Đóng góp cá nhân 70%): Khung của AI tạo ra chỉ là "móng nhà"[cite: 5]. Tôi đã tự tay quy hoạch lại hệ thống typography (chọn font Montserrat cho hiện đại), vẽ lại biểu đồ cột về sự tăng trưởng nhân sự IT cho trực quan hơn, và đưa các nội dung đã chắt lọc vào từng slide[cite: 5]. Slide cuối cùng mang đậm dấu ấn thiết kế cá nhân chứ không còn rập khuôn theo mẫu của AI[cite: 5].</p>
+                
+                <!-- 2 ẢNH CANVA -->
+                <div class="image-wrapper"><img src="images/bai5-4.png" alt="Canva Design mẫu"><div class="image-caption">Layout tự động từ Canva AI[cite: 5]</div></div>
+                <div class="image-wrapper"><img src="images/bai5-5.png" alt="Canva Design hoàn thiện"><div class="image-caption">Slide sau khi được chỉnh sửa thủ công[cite: 5]</div></div>
+
+                <h4>III. SO SÁNH VÀ PHÂN TÍCH CÔNG CỤ AI[cite: 5]</h4>
+                <p>Qua việc tự mình điều phối cả 3 nhóm công cụ cho một dự án, tôi nhận thấy rõ ưu/nhược điểm của từng loại[cite: 5]:</p>
+                <ul class="custom-list">
+                    <li><strong>ChatGPT / Gemini (AI Văn bản)[cite: 5]:</strong><br>Điểm mạnh: Cấu trúc logic xuất sắc[cite: 5]. Đặc biệt hữu ích khi cần tóm tắt kiến thức phức tạp (như giải thích thuật toán QuickSort) thành ngôn ngữ dễ hiểu[cite: 5].<br>Điểm yếu: Hay mắc lỗi "ảo giác" (Hallucination) khi cung cấp số liệu thực tế tại Việt Nam[cite: 5]. Đòi hỏi người dùng phải luôn có kỹ năng Fact-check (kiểm chứng thông tin)[cite: 5].</li>
+                    <li><strong>DALL-E 3 (AI Hình ảnh)[cite: 5]:</strong><br>Điểm mạnh: Khả năng biến ý tưởng trừu tượng thành hình ảnh ẩn dụ xuất sắc[cite: 5]. Giải quyết triệt để rào cản về kỹ năng vẽ tay và bản quyền đồ họa[cite: 5].<br>Điểm yếu: Khả năng xử lý văn bản (text) lồng trong ảnh rất kém, thường bị sai chính tả hoặc ra các ký tự vô nghĩa[cite: 5].</li>
+                    <li><strong>Canva AI / CapCut AI (AI Thiết kế/Đa phương tiện)[cite: 5]:</strong><br>Điểm mạnh: Tốc độ xử lý cực nhanh (tạo layout slide trong vài giây, nhận diện giọng nói Auto-caption chính xác 95%)[cite: 5].<br>Điểm yếu: Các thiết kế AI tạo ra tự động thường thiếu điểm nhấn (Focal point)[cite: 5]. Người dùng vẫn phải can thiệp thủ công bằng tư duy UI/UX để sản phẩm thực sự bắt mắt[cite: 5].</li>
+                </ul>
+
+                <h4>IV. PHÂN TÍCH VAI TRÒ CỦA AI VÀ VẤN ĐỀ ĐẠO ĐỨC[cite: 5]</h4>
+                <p><strong>1. Sự thay đổi trong quy trình sáng tạo cá nhân[cite: 5]</strong> Nếu làm theo cách truyền thống, việc một cá nhân tự lên kịch bản, tìm số liệu, thiết kế hình ảnh và dựng slide/video sẽ mất hàng tuần[cite: 5]. Với AI, tôi đã chuyển từ vai trò "người thợ gia công" sang "tổng biên tập/đạo diễn"[cite: 5]. AI đảm nhiệm việc tạo nguyên liệu thô siêu tốc, giúp tôi giải phóng 80% thời gian cơ học để tập trung hoàn toàn vào tư duy phản biện, kiểm chứng số liệu và sáng tạo điểm nhấn cho dự án[cite: 5].</p>
+                <p><strong>2. Các vấn đề đạo đức công nghệ cần cân nhắc[cite: 5]</strong> Dự án được triển khai trên tinh thần tuân thủ các nguyên tắc đạo đức với AI[cite: 5]:<br>
+                - Tính minh bạch: Tôi không đạo văn hay nhận vơ các sản phẩm của AI là của mình[cite: 5]. Mọi hình ảnh sinh ra từ DALL-E đều được đánh dấu minh bạch[cite: 5]. Các văn bản từ ChatGPT chỉ được dùng làm tài liệu tham khảo để tôi tự viết lại[cite: 5].<br>
+                - Bảo mật dữ liệu: Tôi nhận thức được rằng không nên đưa các mã nguồn (code) có tính bảo mật cao hay dữ liệu cá nhân nhạy cảm lên prompt của các hệ thống AI đám mây để tránh rủi ro rò rỉ[cite: 5].<br>
+                - Rào cản lười tư duy: Thông điệp cốt lõi của bài thuyết trình là "AI is the Co-pilot, Not the Pilot"[cite: 5]. Sự tiện lợi của AI rất dễ gây nghiện và làm thui chột tư duy logic nền tảng[cite: 5]. Tôi luôn nhắc nhở bản thân dùng AI để "mở rộng ý tưởng" chứ không phải để "nghĩ thay mình"[cite: 5].</p>
+
+                <h4>V. TỔNG KẾT VÀ BÀI HỌC KINH NGHIỆM[cite: 5]</h4>
+                <p>Việc hoàn thành độc lập một dự án đa phương tiện này là một thách thức lớn về khối lượng công việc, nhưng cũng là cơ hội tuyệt vời để tôi cọ xát thực tế[cite: 5]. Khó khăn lớn nhất của tôi là sự thiếu đồng nhất khi kết hợp các "mảnh ghép" từ 3 AI khác nhau (văn bản một kiểu, ảnh một kiểu màu, slide một kiểu khác)[cite: 5].<br>Cách khắc phục: Tôi đóng vai trò là "màng lọc" cuối cùng, sử dụng kỹ năng thiết kế cá nhân để đồng bộ hóa màu sắc và điều chỉnh văn phong sao cho xuyên suốt từ đầu đến cuối[cite: 5].<br>Bài học rút ra: AI là một cỗ máy sản xuất nguyên liệu vô tận, nhưng linh hồn của tác phẩm nằm ở sự thấu cảm, góc nhìn cá nhân và tư duy kiểm chứng của con người[cite: 5]. Năng lực quan trọng nhất trong kỷ nguyên số không phải là sử dụng phần mềm nhanh nhất, mà là khả năng đặt câu hỏi (Prompting) đúng và tư duy phản biện sắc bén nhất[cite: 5].</p>
+                
+                <!-- 1 ẢNH FILE EXPLORER Ở CUỐI BÀI -->
+                <div class="image-wrapper"><img src="images/bai5-6.png" alt="Tổng quan dữ liệu"><div class="image-caption">Toàn bộ dữ liệu dự án lưu trữ trên máy tính[cite: 5]</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-6" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h2>BÀI 6: SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC THUẬT</h2><button class="modal-close" onclick="closeDetailModal('modal-6')">&times;</button></div>
+            <div class="modal-body">
+                <h3>BÁO CÁO: SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC THUẬT [cite: 611]</h3>
+                <p>Họ và tên: Phạm Thế Công [cite: 612]<br>MSSV: 25021658 [cite: 613]</p>
+
+                <h4>I. MỞ ĐẦU [cite: 614]</h4>
+                <p>Trong thời đại chuyển đổi số, trí tuệ nhân tạo (AI) đang được ứng dụng mạnh mẽ trong giáo dục và nghiên cứu học thuật[cite: 615]. Các công cụ như ChatGPT, Gemini hay Copilot có thể hỗ trợ tìm kiếm thông tin, xây dựng ý tưởng và nâng cao hiệu quả học tập[cite: 616]. Tuy nhiên, việc sử dụng AI cũng đặt ra nhiều vấn đề về đạo đức học thuật, tính minh bạch và sự phụ thuộc vào công nghệ[cite: 617]. Vì vậy, sinh viên cần biết cách sử dụng AI đúng mục đích và có trách nhiệm[cite: 618]. Bài báo cáo này tập trung phân tích chính sách sử dụng AI trong học thuật, mô tả quá trình ứng dụng AI vào một nhiệm vụ học tập cụ thể, đồng thời đánh giá các vấn đề đạo đức và xây dựng bộ nguyên tắc cá nhân khi sử dụng AI[cite: 619].</p>
+
+                <h4>II. NGHIÊN CỨU CHÍNH SÁCH SỬ DỤNG AI TRONG HỌC THUẬT [cite: 620]</h4>
+                <p><strong>1. Chính sách sử dụng AI của trường đại học [cite: 623]</strong><br>Hiện nay, nhiều trường đại học tại Việt Nam bắt đầu ban hành các định hướng và quy định liên quan đến việc sử dụng AI trong học tập[cite: 624]. Một số trường như Đại học Quốc gia Hà Nội, Đại học Bách khoa Hà Nội hay Đại học FPT đều nhấn mạnh nguyên tắc[cite: 625]:<br>
+                + AI được phép sử dụng như công cụ hỗ trợ học tập[cite: 626].<br>
+                + Sinh viên phải tự chịu trách nhiệm với nội dung nộp[cite: 627].<br>
+                + Không được sao chép hoàn toàn đầu ra từ AI[cite: 628].<br>
+                + Phải minh bạch trong việc trích dẫn hoặc khai báo nếu có sử dụng AI[cite: 629].<br>
+                + Không sử dụng AI để gian lận trong kiểm tra, thi cử hoặc đạo văn [cite: 630].<br>Các chính sách này cho thấy nhà trường không cấm AI, mà định hướng sinh viên sử dụng AI đúng mục đích và có trách nhiệm[cite: 631].</p>
+                
+                <p><strong>2. Phân tích chính sách [cite: 632]</strong><br>Nhìn chung, các trường đại học hiện nay không cấm hoàn toàn AI mà định hướng sinh viên sử dụng AI như công cụ hỗ trợ học tập[cite: 633]. Điều này giúp người học tiếp cận công nghệ mới nhưng vẫn phải đảm bảo tính trung thực học thuật[cite: 634].<br>
+                <em>a. Điểm tích cực [cite: 635]:</em> Khuyến khích sinh viên tiếp cận công nghệ mới[cite: 636]. Tăng khả năng tự học và nghiên cứu[cite: 637]. Hỗ trợ sinh viên tiết kiệm thời gian khi tổng hợp tài liệu[cite: 638]. Giúp nâng cao kỹ năng phân tích và xử lý thông tin[cite: 639].<br>
+                <em>b. Hạn chế và thách thức [cite: 640]:</em> Khó kiểm soát mức độ phụ thuộc vào AI[cite: 641]. Một số sinh viên có thể lạm dụng AI để làm toàn bộ bài tập[cite: 642]. AI đôi khi tạo ra thông tin sai lệch hoặc thiếu kiểm chứng[cite: 643]. Việc xác định ranh giới giữa hỗ trợ học tập và gian lận học thuật còn chưa rõ ràng[cite: 644].</p>
+                
+                <p><strong>3. Quan điểm cá nhân [cite: 645]</strong><br>Theo tôi, AI nên được xem là một “trợ lý học tập thông minh” thay vì công cụ thay thế hoàn toàn con người[cite: 646]. Sinh viên cần biết cách sử dụng AI để hỗ trợ tư duy, chứ không phụ thuộc hoàn toàn vào AI[cite: 647]. Nhà trường cũng cần xây dựng quy định rõ ràng hơn về: Mức độ sử dụng AI được cho phép[cite: 648, 649]. Cách trích dẫn AI trong học thuật[cite: 650]. Các trường hợp bị xem là gian lận[cite: 651]. Kỹ năng kiểm chứng thông tin do AI cung cấp[cite: 652]. Việc kết hợp giữa năng lực cá nhân và công nghệ AI sẽ giúp nâng cao hiệu quả học tập nhưng vẫn đảm bảo tính trung thực học thuật[cite: 653].</p>
+
+                <h4>III. THỰC HIỆN NHIỆM VỤ HỌC TẬP VỚI SỰ HỖ TRỢ CỦA AI [cite: 654]</h4>
+                <p>Để đánh giá khả năng ứng dụng AI trong học thuật, tôi lựa chọn thực hiện một nhiệm vụ học tập thực tế với sự hỗ trợ của công cụ AI tạo sinh[cite: 655]. Trong quá trình này, AI được sử dụng như trợ lý hỗ trợ định hướng nội dung, gợi ý ý tưởng và cải thiện chất lượng trình bày, thay vì thay thế hoàn toàn vai trò của người học[cite: 656].</p>
+                <p><strong>1. Nhiệm vụ được lựa chọn [cite: 657]</strong><br>Trong bài tập này, tôi sử dụng AI để hỗ trợ thực hiện nhiệm vụ: “Viết bài thuyết trình về tác động của AI đối với giáo dục đại học.” [cite: 658, 659]<br>AI được sử dụng để: Gợi ý dàn ý bài thuyết trình[cite: 660, 661]. Tổng hợp thông tin[cite: 662]. Đề xuất ví dụ minh họa[cite: 663]. Hỗ trợ chỉnh sửa ngữ pháp và cách diễn đạt[cite: 664].</p>
+                
+                <p><strong>2. Các prompt đã sử dụng [cite: 665]</strong><br>
+                - Prompt 1 [cite: 666]: “Hãy lập dàn ý cho bài thuyết trình về tác động của AI đối với giáo dục đại học.” [cite: 667] AI gợi ý cấu trúc gồm: mở đầu, lợi ích, hạn chế, vấn đề đạo đức và kết luận[cite: 668]. Sau đó tôi bổ sung thêm ví dụ thực tế và nội dung về trung thực học thuật[cite: 669].<br>
+                - Prompt 2 [cite: 670]: “Hãy phân tích lợi ích của AI trong giáo dục đại học kèm ví dụ thực tế.” [cite: 671] AI đưa ra các lợi ích như hỗ trợ tự học, tiết kiệm thời gian và hỗ trợ nghiên cứu[cite: 672]. Tôi đã chọn lọc và bổ sung thêm ví dụ thực tế tại Việt Nam để phù hợp hơn với bài báo cáo[cite: 673].<br>
+                - Prompt 3 [cite: 674]: “Hãy viết đoạn kết luận ngắn gọn về việc sử dụng AI có trách nhiệm trong học tập.” [cite: 675] AI hỗ trợ xây dựng ý tưởng kết luận, sau đó tôi chỉnh sửa lại văn phong và bổ sung quan điểm cá nhân[cite: 676].</p>
+
+                <p><strong>3. Cách sử dụng AI một cách minh bạch [cite: 677]</strong><br>Trong quá trình thực hiện bài tập, tôi [cite: 678]: Chỉ sử dụng AI như công cụ hỗ trợ[cite: 679]. Tự đọc và kiểm tra lại toàn bộ nội dung[cite: 680]. Không sao chép nguyên văn đầu ra của AI[cite: 681]. Tự chỉnh sửa và bổ sung nội dung cá nhân[cite: 682]. Ghi rõ các prompt đã sử dụng[cite: 683]. Minh bạch việc có sử dụng AI trong quá trình làm bài[cite: 684]. Điều này giúp đảm bảo tính trung thực học thuật và thể hiện vai trò chủ động của người học[cite: 685].</p>
+
+                <h4>IV. PHÂN TÍCH CÁC VẤN ĐỀ ĐẠO ĐỨC LIÊN QUAN ĐẾN VIỆC SỬ DỤNG AI [cite: 686]</h4>
+                <p>Sự phát triển nhanh chóng của AI không chỉ tạo ra cơ hội đổi mới trong giáo dục mà còn đặt ra nhiều câu hỏi về đạo đức học thuật[cite: 687]. Nếu không được sử dụng đúng cách, AI có thể ảnh hưởng trực tiếp đến tính trung thực, quyền sở hữu trí tuệ và chất lượng học tập của sinh viên[cite: 688].</p>
+                <p><strong>1. Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật [cite: 689]</strong><br>AI có thể hỗ trợ sinh viên học tập hiệu quả hơn, tuy nhiên việc phụ thuộc hoàn toàn vào AI có thể dẫn đến gian lận học thuật[cite: 690].<br>
+                <em>- Hỗ trợ hợp lý [cite: 691]:</em> Gợi ý ý tưởng[cite: 692]. Giải thích kiến thức khó[cite: 693]. Hỗ trợ kiểm tra ngữ pháp[cite: 694]. Tóm tắt tài liệu[cite: 695]. Hỗ trợ tìm kiếm thông tin[cite: 696].<br>
+                <em>- Gian lận học thuật [cite: 697]:</em> Sao chép nguyên văn nội dung AI tạo ra[cite: 698]. Dùng AI làm toàn bộ bài tập[cite: 699]. Không ghi nhận việc sử dụng AI[cite: 700]. Sử dụng AI trong thi cử trái quy định [cite: 701].<br>Theo tôi, ranh giới quan trọng nhất nằm ở việc người học có thực sự hiểu và tự chịu trách nhiệm với nội dung của mình hay không[cite: 702].</p>
+
+                <p><strong>2. Vấn đề quyền sở hữu trí tuệ và trích dẫn [cite: 703]</strong><br>Một vấn đề lớn của AI là nguồn dữ liệu huấn luyện thường được tổng hợp từ rất nhiều tài liệu khác nhau[cite: 704]. Vì vậy [cite: 705]: AI có thể tạo nội dung tương tự tài liệu có bản quyền[cite: 706]. Người dùng dễ vô tình đạo văn nếu không kiểm tra kỹ[cite: 707]. Một số thông tin AI cung cấp không có nguồn rõ ràng[cite: 708]. Do đó, khi sử dụng AI trong học thuật cần [cite: 709]: Kiểm tra lại nguồn thông tin[cite: 710]. Trích dẫn tài liệu tham khảo đầy đủ[cite: 711]. Không xem AI là tác giả chính của bài viết[cite: 712]. Kết hợp quan điểm cá nhân và phân tích riêng[cite: 713].</p>
+
+                <p><strong>3. Tác động của AI đến quá trình học tập và phát triển kỹ năng [cite: 714]</strong><br>AI giúp sinh viên tiếp cận kiến thức nhanh hơn, hỗ trợ học tập linh hoạt và tiết kiệm thời gian nghiên cứu[cite: 715]. Tuy nhiên, nếu lạm dụng AI, người học có thể giảm khả năng tư duy độc lập và phụ thuộc quá nhiều vào công nghệ[cite: 716]. Vì vậy, AI nên được sử dụng như công cụ hỗ trợ thay vì thay thế hoàn toàn quá trình học tập và rèn luyện kỹ năng cá nhân[cite: 717].</p>
+
+                <h4>V. BỘ NGUYÊN TẮC CÁ NHÂN KHI SỬ DỤNG AI TRONG HỌC TẬP [cite: 718]</h4>
+                <ul class="custom-list">
+                    <li>Sử dụng AI để hỗ trợ, không thay thế tư duy cá nhân[cite: 719].</li>
+                    <li>Kiểm chứng thông tin trước khi sử dụng[cite: 720].</li>
+                    <li>Minh bạch khi sử dụng AI trong học tập[cite: 721].</li>
+                    <li>Không sử dụng AI cho mục đích gian lận[cite: 722].</li>
+                    <li>Tôn trọng quyền sở hữu trí tuệ[cite: 723].</li>
+                    <li>Kết hợp AI với tư duy phản biện[cite: 724].</li>
+                    <li>Phát triển kỹ năng cá nhân song song với việc sử dụng AI[cite: 725].</li>
+                </ul>
+
+                <h4>VI. INFOGRAPHIC MINH HỌA [cite: 726]</h4>
+                <p>Chủ đề: “Sử dụng AI có trách nhiệm trong học thuật” [cite: 727]</p>
+                <div class="image-wrapper"><img src="images/bai6-img1.png" alt="Infographic AI có trách nhiệm"><div class="image-caption">Hình ảnh minh họa [cite: 727]</div></div>
+
+                <h4>VII. TỰ ĐÁNH GIÁ VÀ BÀI HỌC RÚT RA [cite: 728]</h4>
+                <p>Qua quá trình thực hiện bài báo cáo, tôi nhận thấy AI là công cụ hỗ trợ học tập hiệu quả nếu được sử dụng đúng cách[cite: 729]. Tuy nhiên, người học cần biết chọn lọc thông tin, kiểm chứng nội dung và giữ vai trò chủ động trong quá trình học tập[cite: 730]. Tôi cho rằng AI nên được xem là công cụ hỗ trợ phát triển năng lực cá nhân thay vì thay thế hoàn toàn tư duy của con người[cite: 731].</p>
+
+                <h4>VIII. KẾT LUẬN [cite: 732]</h4>
+                <p>AI đang tạo ra sự thay đổi lớn trong giáo dục và nghiên cứu học thuật[cite: 733]. Nếu được sử dụng đúng cách, AI sẽ trở thành công cụ hỗ trợ hiệu quả giúp sinh viên học tập nhanh hơn, tiếp cận kiến thức dễ dàng hơn và nâng cao năng suất nghiên cứu[cite: 734]. Tuy nhiên, việc lạm dụng AI có thể gây ảnh hưởng tiêu cực đến tư duy độc lập, kỹ năng cá nhân và tính trung thực học thuật[cite: 735]. Qua bài báo cáo này, tôi nhận thấy rằng việc sử dụng AI có trách nhiệm cần dựa trên các nguyên tắc về đạo đức, minh bạch và tư duy phản biện[cite: 736]. Sinh viên không nên phụ thuộc hoàn toàn vào AI mà cần xem AI là công cụ hỗ trợ để phát triển năng lực bản thân[cite: 737]. Trong tương lai, AI chắc chắn sẽ tiếp tục đóng vai trò quan trọng trong giáo dục[cite: 738]. Vì vậy, mỗi sinh viên cần học cách sử dụng AI đúng đắn để vừa tận dụng được lợi ích của công nghệ, vừa giữ gìn giá trị học thuật và sự trung thực trong học tập[cite: 739].</p>
+
+                <h4>IX. TÀI LIỆU THAM KHẢO [cite: 740]</h4>
+                <ul class="custom-list">
+                    <li>OpenAI. ChatGPT and AI in Education[cite: 741].</li>
+                    <li>UNESCO. Guidance for Generative AI in Education and Research[cite: 742].</li>
+                    <li>Bộ Giáo dục và Đào tạo Việt Nam – Các định hướng chuyển đổi số giáo dục[cite: 743].</li>
+                    <li>Các bài viết học thuật về AI và đạo đức học thuật[cite: 744].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Phạm Thế Công | Mã sinh viên: 25021658.</p>
+        <p>Báo cáo minh chứng số hóa toàn diện - Trường Đại học Công nghệ (UET).</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('nav-' + tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function openDetailModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDetailModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
